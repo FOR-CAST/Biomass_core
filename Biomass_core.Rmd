@@ -1063,60 +1063,32 @@ SpaDES.docs::includeFigure("figures/figLBSEtest5.png")
 
 ## Usage example {#example}
 
-### Set up R libraries {#example-libs}
+### Load packages {#example-libs}
+
+This example installs no packages: the module's packages must already be installed,
+e.g. by `renv::restore()` in the project that uses this module. The call that runs
+the simulation sets `spades.useRequire = FALSE`, so `simInit()` installs none either.
 
 ```{r load-Rlibs-Biomass-core, eval=FALSE}
-options(repos = c(CRAN = "https://cloud.r-project.org"))
-tempDir <- tempdir()
-
-pkgPath <- file.path(tempDir, "packages", version$platform,
-                     paste0(version$major, ".", strsplit(version$minor, "[.]")[[1]][1]))
-dir.create(pkgPath, recursive = TRUE)
-.libPaths(pkgPath, include.site = FALSE)
-
-if (!require(Require, lib.loc = pkgPath)) {
-  remotes::install_github("PredictiveEcology/Require@5c44205bf407f613f53546be652a438ef1248147",
-                          upgrade = FALSE, force = TRUE)
-  library(Require, lib.loc = pkgPath)
-}
-
-setLinuxBinaryRepo()
+library(reproducible)
+library(SpaDES.core)
+library(SpaDES.tools)
+library(LandR)
+library(pemisc)
 ```
 
-### Get the module and module dependencies {#example-pkg-mods}
+### Get the module {#example-module}
 
-We can use the `SpaDES.project::getModule` function to download the module to
-the module folder specified above. Alternatively, see [SpaDES-modules
-repository](https://github.com/PredictiveEcology/SpaDES-modules) to see how to
-download this and other `SpaDES` modules, or fork/clone from its [GitHub
-repository](https://github.com/PredictiveEcology/Biomass_core/) directly.
-
-After downloading the module, it is important to make sure all module R package
-dependencies are installed in their correct version.
-`SpaDES.project::packagesInModules` makes a list of necessary packages for all
-modules in the `paths$modulePath`, and `Require` installs them.
+Clone the module from its [GitHub
+repository](https://github.com/PredictiveEcology/Biomass_core/) into the folder
+given as `modulePath` below.
 
 ```{r getModule-Biomass-core, eval=FALSE}
-Require("PredictiveEcology/SpaDES.project@6d7de6ee12fc967c7c60de44f1aa3b04e6eeb5db", 
-        require = FALSE, upgrade = FALSE, standAlone = TRUE)
-
-paths <- list(inputPath = normPath(file.path(tempDir, "inputs")), 
-              cachePath = normPath(file.path(tempDir, "cache")), 
-              modulePath = normPath(file.path(tempDir, "modules")), 
+tempDir <- tempdir()
+paths <- list(inputPath = normPath(file.path(tempDir, "inputs")),
+              cachePath = normPath(file.path(tempDir, "cache")),
+              modulePath = normPath("modules"),
               outputPath = normPath(file.path(tempDir, "outputs")))
-
-SpaDES.project::getModule(modulePath = paths$modulePath,
-                          c("PredictiveEcology/Biomass_core@master"),
-                          overwrite = TRUE)
-
-## make sure all necessary packages are installed:
-outs <- SpaDES.project::packagesInModules(modulePath = paths$modulePath)
-Require(c(unname(unlist(outs)), "SpaDES"),
-        require = FALSE, standAlone = TRUE)
-
-## load necessary packages
-Require(c("SpaDES", "LandR", "reproducible", "pemisc"), 
-        upgrade = FALSE, install = FALSE)
 ```
 
 ### Setup simulation {#example-setupSim}
