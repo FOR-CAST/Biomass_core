@@ -18,8 +18,8 @@ modulePath = file.path(workshopPath, "modules")
 modulePath = "~/GitHub"
 options(spades.modulePath = modulePath,
         reproducible.inputPaths = file.path(workshopPath, "cachedData"))
-if (!require("Require")) {install.packages("Require"); library(Require)}
-Require("SpaDES.core")
+library(SpaDES.core) ## installed beforehand, e.g. by renv::restore(); nothing here installs packages
+options(spades.useRequire = FALSE)
 setPaths(modulePath = modulePath)
 
 # Pick a study area
