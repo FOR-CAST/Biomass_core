@@ -22,7 +22,7 @@ always_allow_html: true
 
 (ref:percent) %
 
-[![module-version-Badge](figures/moduleVersionBadge.png)](https://github.com/FOR-CAST/Biomass_core/commit/ac13f2c8ea5cd2dcefa0383f8eee689ac8fc1c05)
+[![module-version-Badge](figures/moduleVersionBadge.png)](https://github.com/FOR-CAST/Biomass_core/commit/5b94f0f2d38a2f204b99584da1067bbc9a3d264a)
 
 [![Issues-badge](figures/issuesBadge.png)](https://github.com/PredictiveEcology/Biomass_core/issues)
 
